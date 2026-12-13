@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模擬多校校園網站入口</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./public/styles.css" />
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">模擬多校校園網站入口</div>
+        <div class="brand-sub">AI 校園助手（Campus AI Copilot）比賽 Demo 專用多校靜態網站</div>
+      </div>
+      <nav class="nav"><a href="./index.html" class="active">多校總覽</a><a href="./schools/starlight/index.html" class="">星辰科技大學</a><a href="./schools/harborbay/index.html" class="">海灣大學</a><a href="./schools/azuremist/index.html" class="">青嵐藝術大學</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>🎓 模擬多校校園網站（比賽 Demo 專用）</h1>
+      <p>本網站為純靜態架構（可直接部署至 GitHub Pages），提供 3 所完全虛構的大學網站、公開公告（含 2026 最新資料與刻意保留的歷年舊公告）、宿舍床墊尺寸、校務行事曆與一次性教學平台登入驗證，供 Chrome 擴充功能「AI 校園助手」即時抓取並附上可點擊來源連結。</p>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge badge-current">理工科技</span>
+        <span class="badge badge-past">含 2 筆歷年舊資料測試</span>
+        <h2 style="margin-top:8px;">星辰科技大學</h2>
+        <div class="meta">Starlight University of Science and Technology</div>
+        <p style="margin-bottom:12px;">創新工程 × 智慧科技 × 開放校園</p>
+        <p class="meta">
+          <strong>模擬教學平台：</strong>StarLearn 數位教學平台<br />
+          <strong>測試帳號：</strong><code>S115001</code> ／
+          <strong>密碼：</strong><code>demo1234</code>
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn" href="./schools/starlight/index.html">進入校網首頁</a>
+          <a class="btn btn-outline" href="./schools/starlight/lms.html">教學平台頁</a>
+        </div>
+      </div>
+    
+      <div class="card">
+        <span class="badge badge-current">綜合海商</span>
+        <span class="badge badge-past">含 2 筆歷年舊資料測試</span>
+        <h2 style="margin-top:8px;">海灣大學</h2>
+        <div class="meta">Harbor Bay University</div>
+        <p style="margin-bottom:12px;">海洋視野 × 國際商管 × 永續探索</p>
+        <p class="meta">
+          <strong>模擬教學平台：</strong>BayClass 數位學習系統<br />
+          <strong>測試帳號：</strong><code>H115002</code> ／
+          <strong>密碼：</strong><code>bay2026</code>
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn" href="./schools/harborbay/index.html">進入校網首頁</a>
+          <a class="btn btn-outline" href="./schools/harborbay/lms.html">教學平台頁</a>
+        </div>
+      </div>
+    
+      <div class="card">
+        <span class="badge badge-current">藝術設計</span>
+        <span class="badge badge-past">含 1 筆歷年舊資料測試</span>
+        <h2 style="margin-top:8px;">青嵐藝術大學</h2>
+        <div class="meta">Azure Mist University of the Arts</div>
+        <p style="margin-bottom:12px;">美學創作 × 跨界設計 × 實驗工坊</p>
+        <p class="meta">
+          <strong>模擬教學平台：</strong>ArtSpace 課程教學平台<br />
+          <strong>測試帳號：</strong><code>A115003</code> ／
+          <strong>密碼：</strong><code>art2026</code>
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn" href="./schools/azuremist/index.html">進入校網首頁</a>
+          <a class="btn btn-outline" href="./schools/azuremist/lms.html">教學平台頁</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔌 擴充功能串接靜態資料一覽</h2>
+      <table>
+        <thead>
+          <tr><th>檔案與路徑</th><th>用途</th><th>檢視連結</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>GET ./data/campuses.json</code></td>
+            <td>公開校網 RAG 檢索與一次性 LMS 驗證資料來源（JSON，免後端）</td>
+            <td><a href="./data/campuses.json" target="_blank">檢視 campuses.json</a></td>
+          </tr>
+          <tr>
+            <td><code>./schools/&lt;slug&gt;/dorm.html</code></td>
+            <td>各校宿舍床墊尺寸與住宿規定頁（AI 來源連結直達）</td>
+            <td><a href="./schools/starlight/dorm.html">星辰科大宿舍頁</a> ／ <a href="./schools/harborbay/dorm.html">海灣大學宿舍頁</a></td>
+          </tr>
+          <tr>
+            <td><code>./schools/&lt;slug&gt;/lms.html</code></td>
+            <td>純前端一次性教學平台驗證頁（無 Cookie / Session 留存）</td>
+            <td><a href="./schools/starlight/lms.html">前往 StarLearn 教學平台</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="footer">模擬多校校園網站（純靜態版，支援 GitHub Pages）｜僅供 AI 校園助手比賽 Demo 測試使用，所有學校與資料皆為虛構</footer>
+  
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星辰科技大學 — StarLearn 數位教學平台</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="stylesheet" href="../../public/styles.css" />
+  <style>:root { --primary: #1d4ed8; --secondary: #0f172a; --accent: #38bdf8; }</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">星辰科技大學</div>
+        <div class="brand-sub">Starlight University of Science and Technology｜創新工程 × 智慧科技 × 開放校園</div>
+      </div>
+      <nav class="nav"><a href="../../schools/starlight/index.html" class="">學校首頁</a><a href="../../schools/starlight/announcements.html" class="">公開公告</a><a href="../../schools/starlight/dorm.html" class="">宿舍資訊</a><a href="../../schools/starlight/calendar.html" class="">校務行事曆</a><a href="../../schools/starlight/lms.html" class="active">教學平台</a><a href="../../index.html" class="">← 多校總覽</a></nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card" style="margin-bottom:20px;">
+      <span class="badge badge-current">一次性驗證 Demo</span>
+      <h1 style="margin:10px 0 6px;">🔐 StarLearn 數位教學平台</h1>
+      <p class="meta">星辰科技大學個人課務、考試與講義系統（一次性查詢 Demo）</p>
+      <div class="notice-past" style="margin-top:12px;">
+        💡 <strong>比賽 Demo 測試帳密</strong>：帳號 <code>S115001</code> ／ 密碼 <code>demo1234</code>（本系統僅做一次性驗證查詢，不寫入任何 Cookie、Session 或 LocalStorage）
+      </div>
+
+      <form id="lms-login-form" class="form-box" data-school-slug="starlight" data-school-name="星辰科技大學" data-data-url="../../data/campuses.json">
+        <div class="form-group">
+          <label for="lms-account">學生帳號</label>
+          <input id="lms-account" type="text" placeholder="請輸入帳號，例如 S115001" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="lms-password">密碼</label>
+          <input id="lms-password" type="password" placeholder="請輸入密碼" required autocomplete="off" />
+        </div>
+        <div id="lms-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn">驗證並檢視個人課表與考試</button>
+      </form>
+    </div>
+
+    <section id="lms-result" class="hidden">
+      <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div id="lms-student-banner" style="font-weight:600;"></div>
+        <button id="lms-logout-btn" class="btn btn-outline">清除顯示（立即登出）</button>
+      </div>
+      <div id="lms-course-list" class="grid"></div>
+    </section>
+  </main>
+  <footer class="footer">星辰科技大學（比賽 Demo 虛構模擬校網）｜地址：900 虛構市星光區創新大道 101 號｜電話：(07) 555-0101｜信箱：service@starlight.mock.edu</footer>
+  <script src="../../data/campuses-browser.js"></script>
+  <script src="../../public/lms.js"></script>
+</body>
+</html>
